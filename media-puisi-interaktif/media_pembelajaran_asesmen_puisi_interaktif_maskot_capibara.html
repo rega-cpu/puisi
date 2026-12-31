@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membedah Pesan & Keindahan Puisi — Media & Asesmen Interaktif</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF9',
+            cocoa: '#4E342E',
+            cocoaDark: '#3E2723',
+            softPink: '#FCE4EC',
+            softPinkMid: '#F8BBD0',
+            softBlue: '#E3F2FD',
+            softBlueMid: '#BBDEFB',
+            softGreen: '#E8F5E9',
+            softGreenMid: '#C8E6C9',
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FFFDF9;
+      --cocoa: #4E342E;
+      --cocoa-dark: #3E2723;
+      --pink: #FCE4EC;
+      --pink-mid: #F8BBD0;
+      --blue: #E3F2FD;
+      --blue-mid: #BBDEFB;
+      --green: #E8F5E9;
+      --green-mid: #C8E6C9;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--cream);
+      color: var(--cocoa);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Background partikel melayang */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Animasi Transisi Halaman */
+    .page-section {
+      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Latar Belakang Cover Estetik */
+    .cover-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(252, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(227, 242, 253, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(232, 245, 233, 0.92) 0%, transparent 50%),
+        linear-gradient(135deg, #FFFDF9 0%, #FCE4EC 45%, #E3F2FD 100%);
+    }
+    .cloud-shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 9999px;
+      filter: blur(2px);
+      pointer-events: none;
+      animation: cloudDrift ease-in-out infinite alternate;
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(-18px) translateY(0px); }
+      to { transform: translateX(18px) translateY(-6px); }
+    }
+
+    /* Tombol Mulai Berkilau */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shimmer:hover::after {
+      left: 140%;
+    }
+
+    /* Animasi Maskot Capibara Menari */
+    .mascot-wrap {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .capy-idle {
+      animation: capySway 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    @keyframes capySway {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2deg) translateY(-4px); }
+    }
+    .mascot-wrap:hover .capy-idle,
+    .mascot-dancing .capy-idle,
+    .mascot-dancing {
+      animation: capyDance 0.52s ease-in-out infinite alternate !important;
+      transform-origin: center bottom;
+    }
+    @keyframes capyDance {
+      0% { transform: rotate(-6deg) translateY(0px) scale(1.02); }
+      50% { transform: rotate(0deg) translateY(-10px) scale(1.05); }
+      100% { transform: rotate(6deg) translateY(-2px) scale(1.02); }
+    }
+    .yuzu-bob {
+      animation: yuzuBounce 1.8s ease-in-out infinite;
+      transform-origin: 80px 30px;
+    }
+    @keyframes yuzuBounce {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(3deg); }
+    }
+    .capy-eye-blink {
+      animation: eyeBlink 4.2s infinite;
+      transform-origin: center;
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.15); }
+    }
+
+    /* Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      height: 190px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Sorotan Puisi Interaktif */
+    .hl-none { transition: all 0.3s ease; border-radius: 0.35rem; padding: 0 3px; }
+    .hl-majas { background: #F8BBD0; color: #3E2723; font-weight: 700; box-shadow: 0 2px 0 #E91E63; }
+    .hl-diksi { background: #BBDEFB; color: #3E2723; font-weight: 700; box-shadow: 0 2px 0 #2196F3; }
+    .hl-imaji { background: #C8E6C9; color: #3E2723; font-weight: 700; box-shadow: 0 2px 0 #4CAF50; }
+
+    /* Canvas konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Mode Cetak / PDF */
+    @media print {
+      .no-print, header, footer, .floating-layer, #confetti-canvas { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      #print-area { display: block !important; box-shadow: none !important; border: 2px solid #4E342E !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- Lapisan Partikel Melayang -->
+  <div id="floating-layer" class="floating-layer no-print" aria-hidden="true"></div>
+
+  <!-- Canvas Konfeti -->
+  <canvas id="confetti-canvas" class="no-print"></canvas>
+
+  <!-- Toast Notifikasi Kustom (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border-2 border-softPinkMid bg-white px-5 py-3 shadow-xl transition-all duration-300 no-print">
+    <p id="toast-msg" class="text-sm font-bold text-cocoaDark"></p>
+  </div>
+
+  <!-- ==================== LANDING PAGE ==================== -->
+  <div id="landing-view" class="cover-bg relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <!-- Awan Lembut Dekoratif -->
+    <div class="cloud-shape w-56 h-20 top-12 left-[-20px]" style="animation-duration: 9s;"></div>
+    <div class="cloud-shape w-72 h-24 top-20 right-[-30px]" style="animation-duration: 12s;"></div>
+    <div class="cloud-shape w-64 h-20 bottom-14 left-[10%]" style="animation-duration: 11s;"></div>
+    <div class="cloud-shape w-52 h-16 bottom-10 right-[8%]" style="animation-duration: 10s;"></div>
+
+    <div class="relative z-10 w-full max-w-2xl rounded-[2rem] border-2 border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(78,52,46,0.12)] page-section">
+      <div class="flex flex-col items-center text-center">
+        <!-- Badge Jenjang -->
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-cocoa border border-softPinkMid shadow-sm mb-3">
+          <span>🌸</span> Bahasa Indonesia • SMA/MA Fase E (Kelas X)
+        </span>
+
+        <!-- Maskot Capibara Lucu dengan Jeruk Yuzu (SVG Kustom) -->
+        <div class="mascot-wrap mb-1" id="landing-mascot" title="Klik atau arahkan kursor agar Capi menari!" onclick="playSfx('ting'); triggerMascotDance('landing-mascot', 1800)">
+          <svg class="capy-idle drop-shadow-md" width="165" height="150" viewBox="0 0 160 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bayangan lembut -->
+            <ellipse cx="80" cy="134" rx="48" ry="8" fill="#4E342E" fill-opacity="0.12"/>
+            <!-- Telinga Kiri & Kanan -->
+            <ellipse cx="52" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+            <ellipse cx="52" cy="49" rx="5" ry="6" fill="#D7CCC8"/>
+            <ellipse cx="108" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+            <ellipse cx="108" cy="49" rx="5" ry="6" fill="#D7CCC8"/>
+            <!-- Badan & Kepala Bulat Gemas -->
+            <ellipse cx="80" cy="96" rx="46" ry="38" fill="#A1887F" stroke="#5D4037" stroke-width="2.5"/>
+            <ellipse cx="80" cy="68" rx="40" ry="31" fill="#BCAAA4" stroke="#5D4037" stroke-width="2.5"/>
+            <!-- Perut Krem -->
+            <ellipse cx="80" cy="104" rx="28" ry="22" fill="#EFEBE9"/>
+            <!-- Kaki Kecil -->
+            <ellipse cx="54" cy="130" rx="11" ry="6" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/>
+            <ellipse cx="106" cy="130" rx="11" ry="6" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/>
+            <!-- Moncong khas Capibara -->
+            <ellipse cx="80" cy="76" rx="18" ry="13" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/>
+            <!-- Hidung & Mulut tenang -->
+            <path d="M74 71 Q80 68 86 71" stroke="#4E342E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M80 71 L80 78 M74 80 Q77 83 80 79 Q83 83 86 80" stroke="#4E342E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- Mata Tenang Berkedip -->
+            <g class="capy-eye-blink">
+              <ellipse cx="60" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+              <circle cx="58.5" cy="61.5" r="1.5" fill="#FFFFFF"/>
+              <ellipse cx="100" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+              <circle cx="98.5" cy="61.5" r="1.5" fill="#FFFFFF"/>
+            </g>
+            <!-- Pipi Merona -->
+            <ellipse cx="48" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.75"/>
+            <ellipse cx="112" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.75"/>
+            <!-- Jeruk Yuzu di Atas Kepala -->
+            <g class="yuzu-bob">
+              <ellipse cx="80" cy="30" rx="12" ry="10.5" fill="#FFB74D" stroke="#E65100" stroke-width="1.8"/>
+              <path d="M80 20 Q85 13 91 17 Q85 21 80 20Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.4"/>
+              <circle cx="76" cy="27" r="2" fill="#FFE0B2"/>
+            </g>
+            <!-- Syal Pastel Mini -->
+            <path d="M52 88 Q80 99 108 88" stroke="#F8BBD0" stroke-width="9" stroke-linecap="round"/>
+            <path d="M98 91 L104 108" stroke="#F48FB1" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-cocoaDark leading-tight">
+          Membedah Pesan &amp; Keindahan Puisi
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-cocoa/90 max-w-lg leading-relaxed">
+          Media Pembelajaran Digital Interaktif &amp; Asesmen Lengkap. Masukkan identitasmu untuk memulai petualangan literasi bersama <strong>Capi si Capibara</strong>!
+        </p>
+
+        <!-- Form Identitas di Kartu Glassmorphism -->
+        <form id="identity-form" class="mt-6 w-full max-w-md space-y-4 text-left rounded-3xl bg-white/75 border border-white p-5 sm:p-6 shadow-inner">
+          <div>
+            <label for="input-nama" class="block text-sm font-bold text-cocoaDark mb-1">Nama Lengkap Siswa</label>
+            <input id="input-nama" type="text" required placeholder="Contoh: Nadia Putri Pratama"
+              class="w-full rounded-2xl border-2 border-softBlueMid bg-cream px-4 py-3 text-cocoaDark font-semibold focus:border-softPinkMid focus:outline-none transition shadow-sm" />
+          </div>
+          <div>
+            <label for="input-kelas" class="block text-sm font-bold text-cocoaDark mb-1">Kelas / Nomor Absen</label>
+            <input id="input-kelas" type="text" required placeholder="Contoh: X Merdeka 2 / 14"
+              class="w-full rounded-2xl border-2 border-softBlueMid bg-cream px-4 py-3 text-cocoaDark font-semibold focus:border-softPinkMid focus:outline-none transition shadow-sm" />
+          </div>
+
+          <button type="submit"
+            class="btn-shimmer w-full mt-2 rounded-2xl bg-gradient-to-r from-pink-200 via-blue-200 to-green-200 border-2 border-cocoa/15 px-6 py-3.5 text-base font-bold text-cocoaDark shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition flex items-center justify-center gap-2">
+            <span>✨ Mulai Petualangan Puisi</span>
+          </button>
+        </form>
+
+        <p class="mt-4 text-xs font-semibold text-cocoa/70">
+          🍊 Sentuh Capi agar menari! Musik latar lembut akan menyala otomatis saat mulai.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA ==================== -->
+  <div id="app-view" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-softPink no-print">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Info Siswa -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-softPink flex items-center justify-center text-xl shadow-sm border border-softPinkMid">
+            🍊
+          </div>
+          <div>
+            <p class="font-serif font-semibold text-cocoaDark leading-none text-sm sm:text-base">Ruang Puisi Capi</p>
+            <p id="header-student" class="text-xs font-bold text-cocoa/80 mt-0.5">Siswa • Kelas</p>
+          </div>
+        </div>
+
+        <!-- Navigasi Kanan & Audio -->
+        <div class="flex items-center gap-2">
+          <button id="btn-audio-toggle" onclick="toggleMusic()"
+            class="rounded-xl border-2 border-softBlueMid bg-softBlue px-3 py-2 text-xs sm:text-sm font-bold text-cocoaDark hover:bg-softBlueMid transition flex items-center gap-1.5"
+            title="Nyalakan/Matikan Musik Latar">
+            <span id="audio-icon">🔊</span>
+            <span id="audio-label" class="hidden sm:inline">Musik Aktif</span>
+          </button>
+          <button onclick="openTeacherModal()"
+            class="rounded-xl border-2 border-softGreenMid bg-softGreen px-3 py-2 text-xs sm:text-sm font-bold text-cocoaDark hover:bg-softGreenMid transition">
+            📋 Kisi-Kisi
+          </button>
+          <button onclick="resetIdentity()"
+            class="rounded-xl border-2 border-softPinkMid bg-softPink px-3 py-2 text-xs sm:text-sm font-bold text-cocoaDark hover:bg-softPinkMid transition"
+            title="Ganti Nama / Keluar">
+            Ganti
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Navigasi Tab -->
+      <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-2 overflow-x-auto">
+        <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-softPink text-cocoaDark border border-softPinkMid">
+          🏠 Beranda & Tujuan
+        </button>
+        <button data-tab="materi" onclick="switchTab('materi')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softBlue">
+          📚 Ruang Materi
+        </button>
+        <button data-tab="lab" onclick="switchTab('lab')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softGreen">
+          🧪 Lab Puisi
+        </button>
+        <button data-tab="diagnostik" onclick="switchTab('diagnostik')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softPink">
+          1️⃣ Diagnostik (5)
+        </button>
+        <button data-tab="formatif" onclick="switchTab('formatif')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softBlue">
+          2️⃣ Formatif (5)
+        </button>
+        <button data-tab="sumatif" onclick="switchTab('sumatif')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softGreen">
+          3️⃣ Sumatif (10)
+        </button>
+        <button data-tab="hasil" onclick="switchTab('hasil')" class="nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softPink">
+          🏆 Rapor Nilai
+        </button>
+      </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+      <!-- ===== TAB 1: BERANDA & TUJUAN ===== -->
+      <section id="tab-beranda" class="tab-panel page-section space-y-6">
+        <div class="rounded-3xl border-2 border-softBlueMid bg-gradient-to-br from-softBlue/60 via-white to-softPink/50 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="flex-1">
+              <span class="inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-cocoa border border-softPinkMid mb-3">
+                Proyek 1: Media Pembelajaran Digital Interaktif
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoaDark">
+                Selamat Datang, <span id="welcome-name" class="underline decoration-pink-300 decoration-4">Sobat Literasi</span>!
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-cocoa/90">
+                Melalui media ini, kamu akan menjelajahi keindahan kata dalam puisi, mencoba laboratorium interaktif, serta menguji pemahamanmu lewat 20 soal asesmen unik.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button onclick="switchTab('materi')" class="rounded-2xl bg-softPinkMid px-5 py-2.5 text-sm font-bold text-cocoaDark shadow hover:-translate-y-0.5 transition">
+                  Mulai Belajar Materi →
+                </button>
+                <button onclick="switchTab('diagnostik')" class="rounded-2xl bg-white border-2 border-softBlueMid px-5 py-2.5 text-sm font-bold text-cocoaDark hover:bg-softBlue transition">
+                  Cek Pengetahuan Awal
+            <div class="mascot-wrap shrink-0" id="home-mascot" onclick="playSfx('ting'); triggerMascotDance('home-mascot', 1600)" title="Klik agar Capi menari!">
+              <svg class="capy-idle" width="128" height="118" viewBox="0 0 160 145" fill="none">
+                <ellipse cx="80" cy="134" rx="46" ry="7" fill="#4E342E" fill-opacity="0.1"/>
+                <ellipse cx="52" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="108" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="96" rx="46" ry="38" fill="#A1887F" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="68" rx="40" ry="31" fill="#BCAAA4" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="104" rx="28" ry="22" fill="#EFEBE9"/>
+                <ellipse cx="80" cy="76" rx="18" ry="13" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/>
+                <path d="M74 71 Q80 68 86 71 M80 71 L80 78 M74 80 Q77 83 80 79 Q83 83 86 80" stroke="#4E342E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <g class="capy-eye-blink">
+                  <ellipse cx="60" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+                  <ellipse cx="100" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+                </g>
+                <ellipse cx="48" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.75"/>
+                <ellipse cx="112" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.75"/>
+                <g class="yuzu-bob">
+                  <ellipse cx="80" cy="30" rx="12" ry="10.5" fill="#FFB74D" stroke="#E65100" stroke-width="1.8"/>
+                  <path d="M80 20 Q85 13 91 17 Q85 21 80 20Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.4"/>
+                </g>
+                <path d="M52 88 Q80 99 108 88" stroke="#C8E6C9" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Tujuan Pembelajaran -->
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-cocoaDark mb-3">🎯 Tujuan Pembelajaran</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border-2 border-softPinkMid bg-softPink/40 p-5">
+              <div class="text-2xl mb-2">🔍</div>
+              <h4 class="font-bold text-cocoaDark mb-1">1. Mengidentifikasi Unsur</h4>
+              <p class="text-sm text-cocoa/90">Peserta didik mampu membedakan unsur fisik (diksi, imaji, rima, tipografi, majas) dan unsur batin (tema, rasa, nada, amanat) dalam puisi.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-softBlueMid bg-softBlue/40 p-5">
+              <div class="text-2xl mb-2">🎨</div>
+              <h4 class="font-bold text-cocoaDark mb-1">2. Menganalisis Makna</h4>
+              <p class="text-sm text-cocoa/90">Peserta didik mampu menafsirkan makna konotatif, gaya bahasa (majas), dan citraan yang terkandung dalam bait puisi.</p>
+            </div>
+            <div class="rounded-2xl border-2 border-softGreenMid bg-softGreen/40 p-5">
+              <div class="text-2xl mb-2">💡</div>
+              <h4 class="font-bold text-cocoaDark mb-1">3. Menyimpulkan Pesan</h4>
+              <p class="text-sm text-cocoa/90">Peserta didik mampu menyimpulkan nada penyair serta amanat atau pesan moral dari teks puisi yang dibaca secara kritis.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alur Belajar -->
+        <div class="rounded-3xl border-2 border-cocoa/10 bg-white p-6">
+          <h3 class="font-serif text-xl font-semibold text-cocoaDark mb-4">🗺️ Peta Alur Belajar Interaktif</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+            <button onclick="switchTab('materi')" class="rounded-2xl bg-softPink p-3 hover:scale-105 transition">
+              <div class="text-xl">📚</div>
+              <div class="text-xs font-bold mt-1">1. Materi Flip</div>
+            </button>
+            <button onclick="switchTab('lab')" class="rounded-2xl bg-softBlue p-3 hover:scale-105 transition">
+              <div class="text-xl">🧪</div>
+              <div class="text-xs font-bold mt-1">2. Lab Puisi</div>
+            </button>
+            <button onclick="switchTab('diagnostik')" class="rounded-2xl bg-softGreen p-3 hover:scale-105 transition">
+              <div class="text-xl">🩺</div>
+              <div class="text-xs font-bold mt-1">3. Diagnostik</div>
+            </button>
+            <button onclick="switchTab('formatif')" class="rounded-2xl bg-softPink p-3 hover:scale-105 transition">
+              <div class="text-xl">✍️</div>
+              <div class="text-xs font-bold mt-1">4. Formatif</div>
+            </button>
+            <button onclick="switchTab('sumatif')" class="rounded-2xl bg-softBlue p-3 hover:scale-105 transition">
+              <div class="text-xl">📝</div>
+              <div class="text-xs font-bold mt-1">5. Sumatif</div>
+            </button>
+            <button onclick="switchTab('hasil')" class="rounded-2xl bg-softGreen p-3 hover:scale-105 transition">
+              <div class="text-xl">🏆</div>
+              <div class="text-xs font-bold mt-1">6. Rapor Akhir</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 2: RUANG MATERI ===== -->
+      <section id="tab-materi" class="tab-panel hidden page-section space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoaDark">📚 Ruang Materi: Unsur Pembangun Puisi</h2>
+            <p class="text-sm text-cocoa/80 mt-1">Klik setiap kartu untuk membaliknya dan membaca penjelasan serta contohnya!</p>
+          </div>
+        </div>
+
+        <!-- Unsur Fisik -->
+        <div>
+          <h3 class="text-lg font-bold text-cocoaDark mb-3 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-pink-300 inline-block"></span> Unsur Fisik Puisi (Struktur Lahir)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softPink border-2 border-softPinkMid">
+                  <span class="text-3xl mb-2">✒️</span>
+                  <h4 class="font-serif text-xl font-semibold">Diksi</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk melihat arti)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softPinkMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Diksi (Pilihan Kata)</h4>
+                  <p class="text-xs leading-relaxed">Pemilihan kata yang cermat oleh penyair untuk menciptakan kesan puitis dan makna mendalam. Contoh: <em>"mengukir senja"</em> dibanding <em>"melihat sore"</em>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softBlue border-2 border-softBlueMid">
+                  <span class="text-3xl mb-2">👁️</span>
+                  <h4 class="font-serif text-xl font-semibold">Imaji (Citraan)</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk melihat arti)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softBlueMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Imaji (Citraan)</h4>
+                  <p class="text-xs leading-relaxed">Gambaran indrawi dalam puisi: penglihatan (visual), pendengaran (auditif), perabaan (taktil), penciuman, atau pengecapan.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softGreen border-2 border-softGreenMid">
+                  <span class="text-3xl mb-2">🎵</span>
+                  <h4 class="font-serif text-xl font-semibold">Rima</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk melihat arti)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softGreenMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Rima (Persamaan Bunyi)</h4>
+                  <p class="text-xs leading-relaxed">Pengulangan bunyi yang berselang di dalam larik atau di akhir larik puisi (misal pola a-b-a-b) untuk memperkuat irama.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softBlue border-2 border-softBlueMid">
+                  <span class="text-3xl mb-2">📐</span>
+                  <h4 class="font-serif text-xl font-semibold">Tipografi</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk melihat arti)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softBlueMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Tipografi (Tata Wajah)</h4>
+                  <p class="text-xs leading-relaxed">Bentuk visual atau susunan bait, baris, spasi, dan penggunaan huruf kapital/tanda baca pada puisi.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softPink border-2 border-softPinkMid">
+                  <span class="text-3xl mb-2">🪄</span>
+                  <h4 class="font-serif text-xl font-semibold">Majas</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk melihat arti)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softPinkMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Majas (Bahasa Figuratif)</h4>
+                  <p class="text-xs leading-relaxed">Gaya bahasa kiasan seperti <strong>personifikasi</strong> (benda mati bertingkah seperti manusia), <strong>metafora</strong>, <strong>simile</strong>, dan <strong>hiperbola</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unsur Batin -->
+        <div>
+          <h3 class="text-lg font-bold text-cocoaDark mb-3 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-green-300 inline-block"></span> Unsur Batin Puisi (Struktur Makna)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softGreen border-2 border-softGreenMid">
+                  <span class="text-3xl mb-2">💭</span>
+                  <h4 class="font-serif text-xl font-semibold">Tema</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk membalik)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softGreenMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Tema</h4>
+                  <p class="text-xs leading-relaxed">Gagasan pokok atau ide utama yang mendasari keseluruhan puisi (misalnya: perjuangan, alam, rindu, persahabatan).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softPink border-2 border-softPinkMid">
+                  <span class="text-3xl mb-2">💗</span>
+                  <h4 class="font-serif text-xl font-semibold">Rasa</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk membalik)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softPinkMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Rasa (Feeling)</h4>
+                  <p class="text-xs leading-relaxed">Sikap atau perasaan penyair terhadap pokok persoalan (sedih, haru, bangga, kagum, gelisah, atau syukur).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softBlue border-2 border-softBlueMid">
+                  <span class="text-3xl mb-2">🗣️</span>
+                  <h4 class="font-serif text-xl font-semibold">Nada</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk membalik)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softBlueMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Nada (Tone)</h4>
+                  <p class="text-xs leading-relaxed">Sikap penyair terhadap pembaca (menggurui, menasihati, menyindir, mengajak, atau bercerita dengan lembut).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" onclick="toggleFlip(this)">
+              <div class="flip-inner">
+                <div class="flip-front bg-softGreen border-2 border-softGreenMid">
+                  <span class="text-3xl mb-2">🌟</span>
+                  <h4 class="font-serif text-xl font-semibold">Amanat</h4>
+                  <p class="text-xs mt-1 text-cocoa/70">(Klik untuk membalik)</p>
+                </div>
+                <div class="flip-back bg-white border-2 border-softGreenMid">
+                  <h4 class="font-bold text-cocoaDark mb-1">Amanat</h4>
+                  <p class="text-xs leading-relaxed">Pesan moral atau nilai kehidupan yang ingin disampaikan penyair kepada pembaca melalui puisinya.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contoh Puisi Interaktif dengan Tombol Sorot -->
+        <div class="rounded-3xl border-2 border-softPinkMid bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-cocoaDark">📖 Bedah Puisi Interaktif</h3>
+              <p class="text-xs sm:text-sm text-cocoa/80">Tekan tombol di bawah untuk menyorot unsur Majas, Diksi, dan Imaji pada bait puisi!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="highlightPoem('majas')" class="rounded-xl bg-softPink border border-pink-300 px-3.5 py-2 text-xs font-bold text-cocoaDark hover:bg-pink-200 transition">Sorot Majas</button>
+              <button onclick="highlightPoem('diksi')" class="rounded-xl bg-softBlue border border-blue-300 px-3.5 py-2 text-xs font-bold text-cocoaDark hover:bg-blue-200 transition">Sorot Diksi</button>
+              <button onclick="highlightPoem('imaji')" class="rounded-xl bg-softGreen border border-green-300 px-3.5 py-2 text-xs font-bold text-cocoaDark hover:bg-green-200 transition">Sorot Imaji</button>
+              <button onclick="highlightPoem('reset')" class="rounded-xl bg-cream border border-cocoa/20 px-3.5 py-2 text-xs font-bold text-cocoa hover:bg-gray-100 transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-cream border border-cocoa/10 p-6 font-serif text-base sm:text-lg leading-loose text-cocoaDark italic">
+            <p class="font-bold not-italic text-cocoa mb-2">Senja di Pematang Desa</p>
+            <p><span data-hl="majas" class="hl-none">Angin senja berbisik lembut di telinga ilalang</span>,</p>
+            <p>Menyapu lelah yang <span data-hl="diksi" class="hl-none">mengendap di relung dada</span>.</p>
+            <p><span data-hl="imaji" class="hl-none">Langit jingga merekah perlahan di balik bukit</span>,</p>
+            <p>Mengantar pulang <span data-hl="imaji" class="hl-none">suara azan yang syahdu menggema</span>.</p>
+          </div>
+          <p id="poem-hl-note" class="mt-3 text-xs sm:text-sm font-semibold text-cocoa/90 min-h-[24px]">
+            💡 Klik salah satu tombol sorot di atas untuk melihat penjelasan analisisnya.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== TAB 3: LABORATORIUM PUISI ===== -->
+      <section id="tab-lab" class="tab-panel hidden page-section space-y-6">
+        <div class="rounded-3xl border-2 border-softBlueMid bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-serif text-2xl font-semibold text-cocoaDark">🧪 Laboratorium Puisi: Cocokkan Unsur</h2>
+              <p class="text-sm text-cocoa/80">Pilih jenis majas atau imaji yang tepat untuk setiap potongan bait puisi di bawah ini!</p>
+            </div>
+            <span id="lab-score-badge" class="rounded-full bg-softGreen px-4 py-1.5 text-sm font-bold text-cocoaDark border border-softGreenMid">
+              Terjawab Benar: 0 / 4
+            </span>
+          </div>
+
+          <div id="lab-container" class="space-y-4">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 4: ASESMEN DIAGNOSTIK (5 SOAL) ===== -->
+      <section id="tab-diagnostik" class="tab-panel hidden page-section space-y-6">
+        <div class="rounded-3xl border-2 border-softPinkMid bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="rounded-full bg-softPink px-3 py-1 text-xs font-bold text-cocoaDark">Proyek 2 • Bagian 1</span>
+              <h2 class="font-serif text-2xl font-semibold text-cocoaDark mt-1">1️⃣ Asesmen Diagnostik (5 Soal)</h2>
+              <p class="text-sm text-cocoa/80">Mengidentifikasi pengetahuan awal dan miskonsepsi umum tentang puisi.</p>
+            </div>
+            <span id="diag-status" class="rounded-full bg-softBlue px-4 py-1.5 text-xs font-bold text-cocoaDark">0 / 5 Terjawab</span>
+          </div>
+          <div id="quiz-diagnostik" class="space-y-5"></div>
+          <div class="mt-6 flex justify-end">
+            <button onclick="switchTab('formatif')" class="rounded-2xl bg-softBlueMid px-6 py-3 text-sm font-bold text-cocoaDark shadow hover:-translate-y-0.5 transition">
+              Lanjut ke Asesmen Formatif →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 5: ASESMEN FORMATIF (5 SOAL) ===== -->
+      <section id="tab-formatif" class="tab-panel hidden page-section space-y-6">
+        <div class="rounded-3xl border-2 border-softBlueMid bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="rounded-full bg-softBlue px-3 py-1 text-xs font-bold text-cocoaDark">Proyek 2 • Bagian 2</span>
+              <h2 class="font-serif text-2xl font-semibold text-cocoaDark mt-1">2️⃣ Asesmen Formatif (5 Soal)</h2>
+              <p class="text-sm text-cocoa/80">Dapatkan <strong>umpan balik langsung</strong> setiap kali kamu memilih jawaban!</p>
+            </div>
+            <span id="form-status" class="rounded-full bg-softGreen px-4 py-1.5 text-xs font-bold text-cocoaDark">0 / 5 Terjawab</span>
+          </div>
+          <div id="quiz-formatif" class="space-y-5"></div>
+          <div class="mt-6 flex justify-end">
+            <button onclick="switchTab('sumatif')" class="rounded-2xl bg-softGreenMid px-6 py-3 text-sm font-bold text-cocoaDark shadow hover:-translate-y-0.5 transition">
+              Lanjut ke Asesmen Sumatif →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 6: ASESMEN SUMATIF (10 SOAL HOTS) ===== -->
+      <section id="tab-sumatif" class="tab-panel hidden page-section space-y-6">
+        <div class="rounded-3xl border-2 border-softGreenMid bg-white p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="rounded-full bg-softGreen px-3 py-1 text-xs font-bold text-cocoaDark">Proyek 2 • Bagian 3</span>
+              <h2 class="font-serif text-2xl font-semibold text-cocoaDark mt-1">3️⃣ Asesmen Sumatif (10 Soal HOTS)</h2>
+              <p class="text-sm text-cocoa/80">Mengukur ketercapaian analisis diksi, majas, imaji, nada, amanat, dan makna konotatif.</p>
+            </div>
+            <span id="sum-status" class="rounded-full bg-softPink px-4 py-1.5 text-xs font-bold text-cocoaDark">0 / 10 Terjawab</span>
+          </div>
+          <!-- Progress Bar Sumatif -->
+          <div class="w-full bg-cream rounded-full h-3 border border-cocoa/10 overflow-hidden mb-6">
+            <div id="sum-progress-bar" class="h-full bg-gradient-to-r from-pink-300 via-blue-300 to-green-300 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="quiz-sumatif" class="space-y-5"></div>
+
+          <div class="mt-6 flex justify-center">
+            <button onclick="finishAndShowResults()" class="rounded-2xl bg-gradient-to-r from-pink-200 via-blue-200 to-green-200 border-2 border-cocoa/20 px-8 py-3.5 text-base font-bold text-cocoaDark shadow-md hover:shadow-lg hover:-translate-y-0.5 transition">
+              🏆 Selesai &amp; Lihat Rapor Nilai Akhir
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 7: RAPOR NILAI & PEMBAHASAN ===== -->
+      <section id="tab-hasil" class="tab-panel hidden page-section space-y-6">
+        <div id="print-area" class="rounded-3xl border-2 border-softPinkMid bg-white p-6 sm:p-10 shadow-md">
+          <div class="text-center">
+            <div class="mascot-wrap mb-2" id="result-mascot">
+              <svg class="capy-idle" width="130" height="120" viewBox="0 0 160 145" fill="none">
+                <ellipse cx="80" cy="134" rx="46" ry="7" fill="#4E342E" fill-opacity="0.1"/>
+                <ellipse cx="52" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="108" cy="48" rx="10" ry="11" fill="#8D6E63" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="96" rx="46" ry="38" fill="#A1887F" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="68" rx="40" ry="31" fill="#BCAAA4" stroke="#5D4037" stroke-width="2.5"/>
+                <ellipse cx="80" cy="104" rx="28" ry="22" fill="#EFEBE9"/>
+                <ellipse cx="80" cy="76" rx="18" ry="13" fill="#8D6E63" stroke="#5D4037" stroke-width="2"/>
+                <path d="M74 71 Q80 68 86 71 M80 71 L80 78 M74 80 Q77 83 80 79 Q83 83 86 80" stroke="#4E342E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <g class="capy-eye-blink">
+                  <ellipse cx="60" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+                  <ellipse cx="100" cy="63" rx="4.5" ry="5" fill="#3E2723"/>
+                </g>
+                <ellipse cx="48" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.8"/>
+                <ellipse cx="112" cy="73" rx="7" ry="4" fill="#F48FB1" fill-opacity="0.8"/>
+                <g class="yuzu-bob">
+                  <ellipse cx="80" cy="30" rx="12" ry="10.5" fill="#FFB74D" stroke="#E65100" stroke-width="1.8"/>
+                  <path d="M80 20 Q85 13 91 17 Q85 21 80 20Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.4"/>
+                </g>
+                <path d="M52 88 Q80 99 108 88" stroke="#F8BBD0" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest text-cocoa/70">Rapor Digital Hasil Belajar</p>
+            <h2 class="font-serif text-3xl font-semibold text-cocoaDark mt-1">Membedah Pesan &amp; Keindahan Puisi</h2>
+            <p class="mt-2 text-sm font-bold text-cocoa" id="rapor-identitas">Nama: - | Kelas: -</p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-4 gap-4 text-center">
+            <div class="rounded-2xl bg-softPink/50 border border-softPinkMid p-4">
+              <p class="text-xs font-bold text-cocoa/80">Diagnostik</p>
+              <p id="score-diag" class="text-2xl font-bold text-cocoaDark mt-1">0 / 5</p>
+            </div>
+            <div class="rounded-2xl bg-softBlue/50 border border-softBlueMid p-4">
+              <p class="text-xs font-bold text-cocoa/80">Formatif</p>
+              <p id="score-form" class="text-2xl font-bold text-cocoaDark mt-1">0 / 5</p>
+            </div>
+            <div class="rounded-2xl bg-softGreen/50 border border-softGreenMid p-4">
+              <p class="text-xs font-bold text-cocoa/80">Sumatif</p>
+              <p id="score-sum" class="text-2xl font-bold text-cocoaDark mt-1">0 / 10</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-softPink via-softBlue to-softGreen border-2 border-cocoa/20 p-4">
+              <p class="text-xs font-bold text-cocoaDark">Nilai Akhir</p>
+              <p id="score-total" class="text-3xl font-extrabold text-cocoaDark mt-0.5">0</p>
+              <p id="score-predikat" class="text-xs font-bold mt-1">-</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap justify-center gap-3 no-print">
+            <button onclick="togglePembahasan()" class="rounded-2xl bg-softBlue border-2 border-softBlueMid px-5 py-2.5 text-sm font-bold text-cocoaDark hover:bg-softBlueMid transition">
+              📖 Lihat Pembahasan &amp; Kunci Jawaban
+            </button>
+            <button onclick="window.print()" class="rounded-2xl bg-softGreen border-2 border-softGreenMid px-5 py-2.5 text-sm font-bold text-cocoaDark hover:bg-softGreenMid transition">
+              🖨️ Cetak / Simpan PDF
+            </button>
+            <button onclick="resetAllQuizzes()" class="rounded-2xl bg-softPink border-2 border-softPinkMid px-5 py-2.5 text-sm font-bold text-cocoaDark hover:bg-softPinkMid transition">
+              🔄 Ulangi Asesmen
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Pembahasan Lengkap -->
+        <div id="pembahasan-panel" class="hidden rounded-3xl border-2 border-softBlueMid bg-white p-6 sm:p-8 space-y-4">
+          <h3 class="font-serif text-xl font-semibold text-cocoaDark">📝 Pembahasan &amp; Kunci Jawaban Lengkap (20 Soal)</h3>
+          <div id="pembahasan-list" class="space-y-3 text-sm"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t-2 border-softPink bg-white/80 py-5 px-4 no-print">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cocoa/80">
+        <div>
+          <strong>Sumber Materi:</strong> Buku Cerdas Cergas Berbahasa dan Bersastra Indonesia SMA/MA Kelas X (Kemendikbudristek, Fase E).
+          <br />
+          <strong>Aset &amp; Audio:</strong> SVG Maskot Kustom, Tailwind CSS, Google Fonts (Lora &amp; Quicksand), &amp; Web Audio API.
+        </div>
+        <button onclick="openTeacherModal()" class="rounded-xl bg-softGreen border border-softGreenMid px-4 py-2 font-bold text-cocoaDark hover:bg-softGreenMid transition">
+          Info Guru &amp; Kisi-Kisi Asesmen
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL KISI-KISI GURU ==================== -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-cocoaDark/40 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-white border-2 border-softGreenMid p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-semibold text-cocoaDark">📋 Info Guru &amp; Kisi-Kisi Asesmen</h3>
+        <button onclick="closeTeacherModal()" class="rounded-xl bg-softPink px-3 py-1.5 font-bold text-cocoaDark hover:bg-softPinkMid">Tutup ✕</button>
+      </div>
+      <p class="text-sm text-cocoa/90 mb-4">
+        <strong>Identitas Asesmen:</strong> Bahasa Indonesia SMA/MA Fase E (Kelas X) • Materi: Teks Puisi • Total: 20 Butir Soal Unik (Skor Maksimal 100).
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-softBlue text-cocoaDark">
+              <th class="border border-softBlueMid p-2.5">Jenis Asesmen</th>
+              <th class="border border-softBlueMid p-2.5">Indikator Soal</th>
+              <th class="border border-softBlueMid p-2.5 text-center">Jumlah</th>
+              <th class="border border-softBlueMid p-2.5 text-center">Bobot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-gray-200 p-2.5 font-bold">Diagnostik</td>
+              <td class="border border-gray-200 p-2.5">Mengidentifikasi pengetahuan awal &amp; miskonsepsi seputar puisi (prosa vs puisi, rima, majas).</td>
+              <td class="border border-gray-200 p-2.5 text-center">5 Soal</td>
+              <td class="border border-gray-200 p-2.5 text-center">25 poin (@5)</td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="border border-gray-200 p-2.5 font-bold">Formatif</td>
+              <td class="border border-gray-200 p-2.5">Memantau pemahaman unsur fisik &amp; batin puisi dengan umpan balik langsung.</td>
+              <td class="border border-gray-200 p-2.5 text-center">5 Soal</td>
+              <td class="border border-gray-200 p-2.5 text-center">25 poin (@5)</td>
+            </tr>
+            <tr>
+              <td class="border border-gray-200 p-2.5 font-bold">Sumatif (HOTS)</td>
+              <td class="border border-gray-200 p-2.5">Menganalisis diksi, majas, imaji, nada, amanat, dan makna konotatif pada bait puisi.</td>
+              <td class="border border-gray-200 p-2.5 text-center">10 Soal</td>
+              <td class="border border-gray-200 p-2.5 text-center">50 poin (@5)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 rounded-2xl bg-softGreen/60 border border-softGreenMid p-4 text-xs sm:text-sm">
+        <strong>Pedoman Penskoran &amp; Predikat:</strong> Setiap jawaban benar bernilai <strong>5 poin</strong> (20 × 5 = 100).
+        <ul class="list-disc pl-5 mt-1">
+          <li><strong>85 – 100:</strong> Sangat Baik (Tuntas Istimewa)</li>
+          <li><strong>70 – 84:</strong> Baik (Tuntas)</li>
+          <li><strong>0 – 69:</strong> Cukup (Perlu Penguatan Materi)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. DATA IDENTITAS & STATE ----------
+    let studentName = '';
+    let studentClass = '';
+    const answers = { diagnostik: {}, formatif: {}, sumatif: {} };
+    const labAnswers = {};
+
+    // ---------- 2. PARTIKEL MELAYANG ----------
+    function initFloatingParticles() {
+      const layer = document.getElementById('floating-layer');
+      const icons = ['🌸', '✨', '📖', '🍃', '⭐', '🌼', '🦋'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'float-item';
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 96 + '%';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (14 + Math.random() * 16) + 's';
+        el.style.animationDelay = (-Math.random() * 20) + 's';
+        layer.appendChild(el);
+      }
+    }
+
+    // ---------- 3. WEB AUDIO API (MUSIK LATAR & SFX) ----------
+    let audioCtx = null;
+    let musicInterval = null;
+    let musicOn = true;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playNote(freq, duration = 0.45, gainVal = 0.035, type = 'sine') {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.05);
+    }
+
+    function startMusic() {
+      ensureAudio();
+      if (musicInterval) clearInterval(musicInterval);
+      // Melodi kotak musik pastel lembut (C major pentatonic)
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00];
+      let step = 0;
+      musicInterval = setInterval(() => {
+        if (!musicOn || !audioCtx || audioCtx.state !== 'running') return;
+        playNote(melody[step % melody.length], 0.9, 0.02, 'triangle');
+        if (step % 4 === 0) playNote(melody[step % melody.length] / 2, 1.4, 0.015, 'sine');
+        step++;
+      }, 950);
+    }
+
+    function toggleMusic() {
+      ensureAudio();
+      musicOn = !musicOn;
+      document.getElementById('audio-icon').textContent = musicOn ? '🔊' : '🔇';
+      document.getElementById('audio-label').textContent = musicOn ? 'Musik Aktif' : 'Musik Mati';
+      if (musicOn) {
+        playSfx('click');
+        if (!musicInterval) startMusic();
+      }
+    }
+
+    function playSfx(kind) {
+      ensureAudio();
+      if (!audioCtx) return;
+      if (kind === 'click') {
+        playNote(600, 0.09, 0.04, 'sine');
+      } else if (kind === 'ting') {
+        playNote(659.25, 0.16, 0.06, 'sine');
+        setTimeout(() => playNote(987.77, 0.25, 0.06, 'sine'), 90);
+      } else if (kind === 'boop') {
+        playNote(240, 0.22, 0.05, 'triangle');
+      } else if (kind === 'fanfare') {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => setTimeout(() => playNote(n, 0.35, 0.06, 'triangle'), idx * 140));
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function triggerMascotDance(id, ms = 1400) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('mascot-dancing');
+      setTimeout(() => el.classList.remove('mascot-dancing'), ms);
+    }
+
+    // ---------- 4. IDENTITAS & NAVIGASI ----------
+    document.getElementById('identity-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      studentName = document.getElementById('input-nama').value.trim();
+      studentClass = document.getElementById('input-kelas').value.trim();
+      if (!studentName || !studentClass) {
+        showToast('Mohon isi Nama Lengkap dan Kelas terlebih dahulu.');
+        return;
+      }
+      localStorage.setItem('puisi_nama', studentName);
+      localStorage.setItem('puisi_kelas', studentClass);
+      enterApp();
+      startMusic();
+      playSfx('ting');
+    });
+
+    function enterApp() {
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      document.getElementById('header-student').textContent = `${studentName} • ${studentClass}`;
+      document.getElementById('welcome-name').textContent = studentName;
+      document.getElementById('rapor-identitas').textContent = `Nama: ${studentName}  |  Kelas: ${studentClass}`;
+      switchTab('beranda');
+    }
+
+    function resetIdentity() {
+      playSfx('click');
+      localStorage.removeItem('puisi_nama');
+      localStorage.removeItem('puisi_kelas');
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      playSfx('click');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-softPink text-cocoaDark border border-softPinkMid shadow-sm'
+          : 'nav-tab whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition bg-white text-cocoa border border-cocoa/10 hover:bg-softBlue';
+      });
+      if (tabName === 'hasil') updateRaporView(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- 5. FLIP CARD & SOROT PUISI ----------
+    function toggleFlip(card) {
+      playSfx('click');
+      card.classList.toggle('flipped');
+    }
+
+    function highlightPoem(type) {
+      playSfx('click');
+      const spans = document.querySelectorAll('[data-hl]');
+      spans.forEach(s => {
+        s.className = 'hl-none';
+        if (type !== 'reset' && s.getAttribute('data-hl') === type) {
+          s.classList.add('hl-' + type);
+        }
+      });
+      const note = document.getElementById('poem-hl-note');
+      if (type === 'majas') note.innerHTML = '🪄 <strong>Majas Personifikasi:</strong> <em>"Angin senja berbisik lembut"</em> — angin seolah-olah bisa berbisik seperti manusia.';
+      else if (type === 'diksi') note.innerHTML = '✒️ <strong>Diksi Puitis:</strong> <em>"mengendap di relung dada"</em> — pilihan kata yang lebih indah daripada "tersimpan di hati".';
+      else if (type === 'imaji') note.innerHTML = '👁️ <strong>Imaji (Citraan):</strong> Menggabungkan penglihatan (<em>langit jingga merekah</em>) dan pendengaran (<em>suara azan menggema</em>).';
+      else note.innerHTML = '💡 Klik salah satu tombol sorot di atas untuk melihat penjelasan analisisnya.';
+    }
+
+    // ---------- 6. LABORATORIUM PUISI ----------
+    const labItems = [
+      { id: 1, quote: '"Mentari tersenyum malu di balik awan tipis."', opts: ['Majas Personifikasi', 'Imaji Penciuman', 'Rima Silang'], correct: 'Majas Personifikasi' },
+      { id: 2, quote: '"Deru ombak memukul karang tanpa henti di malam sunyi."', opts: ['Imaji Pendengaran', 'Majas Hiperbola', 'Tipografi'], correct: 'Imaji Pendengaran' },
+      { id: 3, quote: '"Wajahnya secerah embun pagi yang baru menetes."', opts: ['Majas Simile', 'Imaji Pengecapan', 'Amanat'], correct: 'Majas Simile' },
+      { id: 4, quote: '"Aroma kopi hangat menyeruak di sudut ruang baca."', opts: ['Imaji Penciuman', 'Majas Ironi', 'Nada'], correct: 'Imaji Penciuman' },
+    ];
+
+    function renderLab() {
+      const box = document.getElementById('lab-container');
+      box.innerHTML = labItems.map(item => `
+        <div class="rounded-2xl border-2 border-softBlueMid/60 bg-cream p-4 sm:p-5">
+          <p class="font-serif italic text-base sm:text-lg text-cocoaDark mb-3">${item.quote}</p>
+          <div class="flex flex-wrap gap-2">
+            ${item.opts.map(opt => `
+              <button onclick="checkLab(${item.id}, '${opt}', this)"
+                class="lab-btn-${item.id} rounded-xl border border-cocoa/20 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-cocoaDark hover:bg-softBlue transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <p id="lab-fb-${item.id}" class="text-xs font-bold mt-2 min-h-[18px]"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkLab(id, chosen, btn) {
+      const item = labItems.find(x => x.id === id);
+      const fb = document.getElementById('lab-fb-' + id);
+      document.querySelectorAll('.lab-btn-' + id).forEach(b => b.classList.remove('bg-softGreenMid', 'bg-softPinkMid'));
+      if (chosen === item.correct) {
+        btn.classList.add('bg-softGreenMid');
+        fb.textContent = '✅ Tepat sekali! Analisis unsur puisimu sangat jeli.';
+        fb.className = 'text-xs font-bold mt-2 text-green-700';
+        labAnswers[id] = true;
+        playSfx('ting');
+      } else {
+        btn.classList.add('bg-softPinkMid');
+        fb.textContent = '❌ Kurang tepat. Coba perhatikan kata kunci dalam baitnya ya!';
+        fb.className = 'text-xs font-bold mt-2 text-pink-700';
+        labAnswers[id] = false;
+        playSfx('boop');
+      }
+      const correctCount = Object.values(labAnswers).filter(Boolean).length;
+      document.getElementById('lab-score-badge').textContent = `Terjawab Benar: ${correctCount} / ${labItems.length}`;
+    }
+
+    // ---------- 7. BANK 20 SOAL UNIK ----------
+    const quizData = {
+      diagnostik: [
+        { q: 'Semua puisi modern wajib memiliki rima akhir yang sama (a-a-a-a) seperti pantun.', opts: ['Benar', 'Salah'], ans: 1, exp: 'Puisi modern (puisi bebas) tidak terikat oleh jumlah baris maupun pola rima tertentu.' },
+        { q: 'Perbedaan utama puisi dengan prosa terletak pada...', opts: ['Puisi selalu berisi cerita fiksi panjang', 'Puisi memadatkan makna dengan pilihan kata (diksi) dan irama', 'Prosa tidak boleh mengandung perasaan penulis', 'Puisi hanya boleh bertema cinta'], ans: 1, exp: 'Puisi dikenal karena kepadatan bahasa, diksi pilihan, citraan, dan irama yang kuat.' },
+        { q: 'Kalimat "Rumput menari di tepi sawah" menggunakan gaya bahasa kiasan yang disebut...', opts: ['Metafora', 'Personifikasi', 'Hiperbola', 'Simile'], ans: 1, exp: 'Personifikasi memberi sifat manusia ("menari") kepada benda mati atau tumbuhan ("rumput").' },
+        { q: 'Istilah untuk pesan moral yang ingin disampaikan penyair kepada pembaca adalah...', opts: ['Tipografi', 'Rima', 'Amanat', 'Diksi'], ans: 2, exp: 'Amanat adalah pesan atau nilai kehidupan yang terkandung dalam puisi.' },
+        { q: 'Puisi tidak dapat digunakan untuk menyuarakan kritik sosial atau isu lingkungan.', opts: ['Benar', 'Salah'], ans: 1, exp: 'Banyak penyair Indonesia (seperti W.S. Rendra dan Taufiq Ismail) menulis puisi kritik sosial.' }
+      ],
+      formatif: [
+        { q: 'Dalam baris "Gemericik air di sela bebatuan menyejukkan hati", citraan (imaji) yang paling dominan pada kata "gemericik" adalah...', opts: ['Penglihatan (visual)', 'Pendengaran (auditif)', 'Penciuman (olfaktori)', 'Pengecapan (gustatori)'], ans: 1, exp: 'Kata "gemericik" merangsang indra pendengaran pembaca.' },
+        { q: 'Berikut ini yang termasuk ke dalam kelompok UNSUR FISIK puisi adalah...', opts: ['Tema, Rasa, dan Amanat', 'Diksi, Imaji, dan Tipografi', 'Nada, Rasa, dan Amanat', 'Tema, Nada, dan Rima'], ans: 1, exp: 'Unsur fisik adalah unsur yang tampak secara bahasa dan bentuk: diksi, imaji, rima, majas, dan tipografi.' },
+        { q: 'Baris puisi "Tekadnya sekuat baja menghadapi badai ujian" menggunakan majas...', opts: ['Simile (perbandingan langsung)', 'Ironi (sindiran)', 'Litotes (merendah)', 'Personifikasi'], ans: 0, exp: 'Kata "sekuat" menunjukkan perbandingan langsung (majas simile).' },
+        { q: 'Mengapa penyair sering memilih kata "kelam" dibanding kata "gelap"?', opts: ['Karena kata "kelam" lebih panjang', 'Untuk membangun nuansa perasaan (rasa) yang lebih dalam dan puitis', 'Agar sesuai aturan ejaan baru', 'Karena kata "gelap" dilarang dalam puisi'], ans: 1, exp: 'Diksi "kelam" memiliki nilai rasa/konotasi yang lebih emosional dan puitis.' },
+        { q: 'Jika sebuah puisi ditulis dengan sikap penyair yang menasihati pembaca agar mencintai alam, unsur batin yang terlihat jelas adalah...', opts: ['Tipografi', 'Rima', 'Nada dan Amanat', 'Imaji taktil'], ans: 2, exp: 'Sikap penyair terhadap pembaca disebut nada, dan pesan untuk mencintai alam adalah amanat.' }
+      ],
+      sumatif: [
+        { q: 'Cermati bait: "Waktu adalah sungai yang tak pernah mengalir balik / Membawa pergi tawa dan jejak masa kecil." Makna konotatif kata "sungai" pada baris pertama adalah...', opts: ['Tempat mencari ikan di desa', 'Perjalanan waktu yang terus bergerak maju tanpa bisa diulang', 'Aliran air hujan yang sangat deras', 'Sumber energi listrik'], ans: 1, exp: 'Metafora "waktu adalah sungai" menegaskan sifat waktu yang terus berjalan dan tidak dapat diputar kembali.' },
+        { q: 'Cermati: "Di bawah langit kelabu, ibu menenun doa tanpa suara." Suasana (rasa) yang paling tepat dari larik tersebut adalah...', opts: ['Riang gembira', 'Haru dan penuh ketulusan', 'Marah dan dendam', 'Lucu dan jenaka'], ans: 1, exp: 'Kata "langit kelabu" dan "menenun doa tanpa suara" memancarkan suasana haru, khusyuk, dan tulus.' },
+        { q: 'Diksi "menenun doa" pada soal sebelumnya mengandung makna...', opts: ['Menjahit kain sambil bernyanyi', 'Berdoa dengan tekun dan terus-menerus', 'Meminta pakaian baru', 'Menulis surat panjang'], ans: 1, exp: 'Metafora "menenun doa" melukiskan ketekunan dalam memanjatkan doa satu per satu seperti merangkai benang.' },
+        { q: 'Perhatikan bait: "Daun kering melayang jatuh / Mencium tanah tempat ia tumbuh / Tiada sesal, tiada gaduh / Ikhlas kembali dalam teduh." Pola rima akhir bait tersebut adalah...', opts: ['a-b-a-b', 'a-a-b-b', 'a-a-a-a', 'a-b-b-a'], ans: 2, exp: 'Keempat larik berakhir bunyi "-uh" (jatuh, tumbuh, gaduh, teduh), sehingga berpola a-a-a-a.' },
+        { q: 'Amanat tersirat yang paling sesuai dengan bait "Daun kering melayang jatuh" di atas adalah...', opts: ['Jangan menyapu halaman di pagi hari', 'Belajarlah menerima setiap fase kehidupan dengan ikhlas dan tenang', 'Pohon harus selalu disiram agar tidak layu', 'Hindarilah tempat yang teduh saat hujan'], ans: 1, exp: 'Sikap daun yang "tiada sesal" dan "ikhlas kembali" melambangkan keikhlasan menerima takdir/siklus hidup.' },
+        { q: 'Cermati: "Tangisnya memecah angkasa hingga bintang-bintang ikut terisak." Larik tersebut memadukan dua majas sekaligus, yaitu...', opts: ['Hiperbola dan Personifikasi', 'Litotes dan Ironi', 'Metafora dan Simile', 'Repetitio dan Paradoks'], ans: 0, exp: '"Memecah angkasa" berlebihan (hiperbola), sedangkan "bintang ikut terisak" memanusiakan benda langit (personifikasi).' },
+        { q: 'Manakah baris puisi di bawah ini yang mengandung citraan (imaji) perabaan/taktil?', opts: ['"Sorot lampu neon menyilaukan mata"', '"Angin pegunungan menusuk tulang hingga menggigil"', '"Lonceng sekolah berdentang nyaring"', '"Bunga melati semerbak di teras rumah"'], ans: 1, exp: 'Sensasi dingin "menusuk tulang" dirasakan oleh kulit/indera peraba (taktil).' },
+        { q: 'Sebuah puisi dicetak membentuk gambar tangga yang menanjak ke atas untuk mendukung tema "perjuangan meraih mimpi". Unsur fisik yang paling menonjol ditonjolkan penyair adalah...', opts: ['Tipografi', 'Rasa', 'Amanat', 'Majas simile'], ans: 0, exp: 'Bentuk tata letak visual teks puisi yang menyerupai tangga disebut tipografi.' },
+        { q: 'Cermati: "Bangkitlah wahai tunas bangsa / Jangan terlelap dalam nyanyian malas." Nada (tone) penyair dalam larik tersebut adalah...', opts: ['Pasrah dan putus asa', 'Tegas dan membangkitkan semangat', 'Bersedih hati', 'Menyindir secara halus'], ans: 1, exp: 'Kata seru "Bangkitlah" menunjukkan nada tegas yang memotivasi generasi muda.' },
+        { q: 'Jika kamu diminta menilai kualitas diksi pada larik "Rindu ini menjelma kabut yang memeluk bukit", alasan apresiasi terbaik adalah...', opts: ['Karena kalimatnya sangat panjang dan rumit', 'Karena menggunakan perumpamaan alam yang kuat untuk menggambarkan rasa rindu yang menyeluruh', 'Karena menggunakan banyak tanda baca', 'Karena bercerita tentang wisata pegunungan'], ans: 1, exp: 'Metafora "kabut yang memeluk bukit" secara efektif dan estetik mengonkretkan rasa rindu yang abstrak.' }
+      ]
+    };
+
+    function renderQuizSection(section) {
+      const container = document.getElementById('quiz-' + section);
+      const list = quizData[section];
+      container.innerHTML = list.map((item, idx) => `
+        <div class="rounded-2xl border-2 border-cocoa/10 bg-cream p-4 sm:p-5">
+          <p class="font-bold text-cocoaDark text-sm sm:text-base mb-3">${idx + 1}. ${item.q}</p>
+          <div class="grid grid-cols-1 ${item.opts.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-2.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button type="button" onclick="selectAnswer('${section}', ${idx}, ${oIdx}, this)"
+                class="qbtn-${section}-${idx} text-left rounded-xl border-2 border-cocoa/15 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-cocoaDark hover:bg-softBlue transition">
+                <span class="font-bold mr-1">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="fb-${section}-${idx}" class="hidden mt-3 rounded-xl p-3 text-xs sm:text-sm font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(section, qIdx, optIdx, btn) {
+      const item = quizData[section][qIdx];
+      answers[section][qIdx] = optIdx;
+
+      document.querySelectorAll(`.qbtn-${section}-${qIdx}`).forEach(b => {
+        b.classList.remove('bg-softPinkMid', 'bg-softBlueMid', 'bg-softGreenMid', 'border-cocoaDark');
+      });
+
+      const isCorrect = optIdx === item.ans;
+      if (section === 'formatif') {
+        const fb = document.getElementById(`fb-${section}-${qIdx}`);
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          btn.classList.add('bg-softGreenMid', 'border-cocoaDark');
+          fb.className = 'mt-3 rounded-xl p-3 text-xs sm:text-sm font-semibold bg-softGreen border border-softGreenMid text-green-900';
+          fb.innerHTML = `🎉 <strong>Benar!</strong> ${item.exp}`;
+          playSfx('ting');
+          triggerMascotDance('home-mascot', 1200);
+        } else {
+          btn.classList.add('bg-softPinkMid', 'border-cocoaDark');
+          fb.className = 'mt-3 rounded-xl p-3 text-xs sm:text-sm font-semibold bg-softPink border border-softPinkMid text-pink-900';
+          fb.innerHTML = `💡 <strong>Kurang tepat.</strong> ${item.exp}`;
+          playSfx('boop');
+        }
+      } else {
+        btn.classList.add('bg-softBlueMid', 'border-cocoaDark');
+        playSfx('click');
+      }
+
+      updateQuizStatus();
+    }
+
+    function updateQuizStatus() {
+      const dCount = Object.keys(answers.diagnostik).length;
+      const fCount = Object.keys(answers.formatif).length;
+      const sCount = Object.keys(answers.sumatif).length;
+      document.getElementById('diag-status').textContent = `${dCount} / 5 Terjawab`;
+      document.getElementById('form-status').textContent = `${fCount} / 5 Terjawab`;
+      document.getElementById('sum-status').textContent = `${sCount} / 10 Terjawab`;
+      document.getElementById('sum-progress-bar').style.width = `${(sCount / 10) * 100}%`;
+    }
+
+    function calcScores() {
+      const scoreOf = (sec) => quizData[sec].reduce((acc, q, i) => acc + (answers[sec][i] === q.ans ? 1 : 0), 0);
+      const d = scoreOf('diagnostik');
+      const f = scoreOf('formatif');
+      const s = scoreOf('sumatif');
+      const total = (d + f + s) * 5;
+      return { d, f, s, total };
+    }
+
+    function updateRaporView(celebrate = false) {
+      const { d, f, s, total } = calcScores();
+      document.getElementById('score-diag').textContent = `${d} / 5`;
+      document.getElementById('score-form').textContent = `${f} / 5`;
+      document.getElementById('score-sum').textContent = `${s} / 10`;
+      document.getElementById('score-total').textContent = total;
+      let pred = 'Cukup (Perlu Penguatan)';
+      if (total >= 85) pred = 'Sangat Baik 🌟';
+      else if (total >= 70) pred = 'Baik 👍';
+      document.getElementById('score-predikat').textContent = pred;
+      if (celebrate) {
+        playSfx('fanfare');
+        triggerMascotDance('result-mascot', 4000);
+        launchConfetti();
+      }
+    }
+
+    function finishAndShowResults() {
+      const totalAnswered = Object.keys(answers.diagnostik).length + Object.keys(answers.formatif).length + Object.keys(answers.sumatif).length;
+      if (totalAnswered < 20) {
+        showToast(`Kamu baru menjawab ${totalAnswered}/20 soal. Tetap lanjut melihat nilai sementaramu!`);
+      }
+      switchTab('hasil');
+      updateRaporView(true);
+    }
+
+    function togglePembahasan() {
+      const panel = document.getElementById('pembahasan-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        const list = document.getElementById('pembahasan-list');
+        const all = [
+          ...quizData.diagnostik.map((x, i) => ({ ...x, sec: 'Diagnostik', no: i + 1, user: answers.diagnostik[i] })),
+          ...quizData.formatif.map((x, i) => ({ ...x, sec: 'Formatif', no: i + 1, user: answers.formatif[i] })),
+          ...quizData.sumatif.map((x, i) => ({ ...x, sec: 'Sumatif', no: i + 1, user: answers.sumatif[i] })),
+        ];
+        list.innerHTML = all.map(item => {
+          const ok = item.user === item.ans;
+          return `
+            <div class="rounded-2xl border p-3.5 ${ok ? 'bg-softGreen/40 border-softGreenMid' : 'bg-softPink/40 border-softPinkMid'}">
+              <p class="font-bold text-cocoaDark">${ok ? '✅' : '❌'} [${item.sec} #${item.no}] ${item.q}</p>
+              <p class="text-xs mt-1"><strong>Kunci:</strong> ${item.opts[item.ans]} &nbsp;|&nbsp; <strong>Jawabanmu:</strong> ${item.user !== undefined ? item.opts[item.user] : 'Belum dijawab'}</p>
+              <p class="text-xs mt-1 text-cocoa/90"><em>Pembahasan:</em> ${item.exp}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function resetAllQuizzes() {
+      answers.diagnostik = {};
+      answers.formatif = {};
+      answers.sumatif = {};
+      renderQuizSection('diagnostik');
+      renderQuizSection('formatif');
+      renderQuizSection('sumatif');
+      updateQuizStatus();
+      document.getElementById('pembahasan-panel').classList.add('hidden');
+      showToast('Semua asesmen telah direset. Semangat mencoba lagi!');
+      switchTab('diagnostik');
+    }
+
+    // ---------- 8. MODAL KISI-KISI ----------
+    function openTeacherModal() {
+      playSfx('click');
+      document.getElementById('teacher-modal').classList.remove('hidden');
+    }
+    function closeTeacherModal() {
+      playSfx('click');
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    // ---------- 9. KONFETI ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#F8BBD0', '#BBDEFB', '#C8E6C9', '#FFE082', '#CE93D8'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ---------- 10. INISIALISASI ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingParticles();
+      renderLab();
+      renderQuizSection('diagnostik');
+      renderQuizSection('formatif');
+      renderQuizSection('sumatif');
+
+      const savedNama = localStorage.getItem('puisi_nama');
+      const savedKelas = localStorage.getItem('puisi_kelas');
+      if (savedNama && savedKelas) {
+        studentName = savedNama;
+        studentClass = savedKelas;
+        document.getElementById('input-nama').value = savedNama;
+        document.getElementById('input-kelas').value = savedKelas;
+      }
+    });
+  </script>
+</body>
+</html>
